@@ -9,9 +9,12 @@ package: no `GeneratePackageOnBuild`, no push script. What ships is an Inno Setu
 `Setup/WordCloudGenerator-Setup.exe`, which is tracked in git although `.gitignore` excludes
 `*.exe` (it was added with `git add -f`).
 
-One solution `src/WordCloudGenerator.sln` with exactly one project,
-`src/WordCloudGenerator/WordCloudGenerator.csproj`, `OutputType` `WinExe`, `StartupObject` is not
-set, the entry point is `Program.Main`.
+One solution `src/WordCloudGenerator.sln` with two projects:
+
+- `src/WordCloudGenerator/WordCloudGenerator.csproj`, `OutputType` `WinExe`, the application.
+  `StartupObject` is not set, the entry point is `Program.Main`.
+- `src/WordCloudGenerator.Tests/WordCloudGenerator.Tests.csproj`, MSTest, added in version
+  1.0.8.0.
 
 Layout inside `src/WordCloudGenerator`:
 
@@ -33,7 +36,24 @@ Layout inside `src/WordCloudGenerator`:
   `LanguageManager` and `TheWordCloudGenerator`.
 - `languages/de-DE.xml` and `languages/en-US.xml`: the UI texts, copied to the output directory with
   `CopyToOutputDirectory=Always`, same for `License.txt`.
-- `ExampleUsage.cs`: dead code that mirrors the usage sample of the `Readme.md`.
+- `ExampleUsage.cs`: dead code that mirrors the usage sample of the `README.md`.
+
+Layout inside `src/WordCloudGenerator.Tests`:
+
+- `FileReaderTests.cs`: the word counting of one and of several files, case sensitive and with case
+  ignore, and a file whose lines end with a single line feed.
+- `TextFilterTests.cs`: the blacklist, including two blacklisted words that follow each other and a
+  fully blacklisted list, both of which the old filter got wrong.
+- `TextOperationsTests.cs`: the orderer, the upper first converter and the file list factory.
+- `ImportExportTests.cs`: the roundtrip of `Blacklist.xml`, its format and a missing file.
+- `LayoutTests.cs`: both layouts, an empty word list, a word larger than the surface, the overlap
+  check and the quad tree. It uses `FakeGraphicEngine.cs`, which measures every word with the same
+  size and records what it was asked to draw.
+- `WordCloudImageTests.cs`: the way from a text file to the written PNG file with the real
+  `GdiGraphicEngine`. The generator itself cannot be tested, it reports its result in a message box.
+- `LanguageFileTests.cs`: both language files hold the same keys and every key the forms ask for.
+- `TestDataProvider.cs`: the sample texts and the words both of the text tests use.
+- `GlobalUsings.cs`: all usings of the test project.
 
 Repository root: `README.md` (the only user documentation, with the usage sample and the three
 screenshots `ExampleImage.png`, `ExampleImageBlacklist.png`, `ExampleImageSoftware.png`),
@@ -45,6 +65,10 @@ Inno Setup script, the build batch and the tracked installer. There is no `Updat
 
 ```powershell
 dotnet build src/WordCloudGenerator.sln -c Release
+```
+
+```powershell
+dotnet test src/WordCloudGenerator.sln
 ```
 
 - Single target framework `net10.0-windows`, `UseWindowsForms`, `RuntimeIdentifiers win-x64`, no
@@ -63,8 +87,16 @@ dotnet build src/WordCloudGenerator.sln -c Release
 - Restore needs nuget.org. If a private feed is configured globally on the machine and answers 404
   for public packages, restore fails with `NU1301`. Then build with an explicit source:
   `dotnet build src/WordCloudGenerator.sln --source https://api.nuget.org/v3/index.json`.
-- There are no tests in this repository, so a behaviour change is verified by running the
-  application: start it, generate a cloud from a text file and look at the written image.
+- Tests are MSTest, in the single test project `src/WordCloudGenerator.Tests`, which follows the
+  same package set as the sibling repositories: `Microsoft.NET.Test.Sdk`, `MSTest.TestAdapter`,
+  `MSTest.TestFramework`, `coverlet.collector` and `GitVersion.MsBuild`. `dotnet test` runs 31
+  tests, they need no network and no fixture outside the repository. Every test that writes a file
+  writes it into its own directory below `Path.GetTempPath()` and deletes it afterwards, so a test
+  run leaves the working tree untouched. Never claim a test run happened without running it.
+- The test project targets `net10.0-windows` with `UseWindowsForms` as well, because it draws with
+  `System.Drawing` and references the application project.
+- Beyond the tests, a behaviour change of the user interface is verified by running the application:
+  start it, generate a cloud from a text file and look at the written image.
 
 ## Code conventions
 
@@ -128,9 +160,13 @@ Do not silently "clean up" these, they are existing behaviour:
 - **`MinimumFontSize` and `MaxFontSize`.** The two properties of the generator are named
   asymmetrically. The `Readme.md` documents them as `MinFontSize` and `MaxFontSize`, so both names
   in the sample are wrong. Renaming a property is a breaking change for anyone who copied the class.
-- **`ExampleUsage.cs` is the only file with the old style.** Braced namespace, usings inside it, a
-  BOM and a variable that is never handed to the generator. It exists to keep the sample of the
-  `Readme.md` compilable. If the sample changes, change both.
+- **`ExampleUsage.cs` is dead code on purpose.** Nothing calls it, it exists so that the sample of
+  the `README.md` is compiled by the build. If the sample changes, change both.
+- **Words that all occur equally often are drawn at the maximum font size.** `GdiGraphicEngine`
+  divides by the difference of the highest and the lowest weight, which is zero for such a list, so
+  the computed size is `NaN`. The comparison against the last used size is false for `NaN`, which
+  means the font of the constructor survives, and that one is the maximum size. It looks
+  intentional, it is not, but it does not throw either.
 - **AppVeyor badge without CI in the repository.** `README.md` links an AppVeyor build that is
   configured outside of this repository. There is no `.github` folder and no pipeline file here.
 - **`src/Words.ico` and `src/WordCloudGenerator/Words.ico`** are the same 177 KB file, and

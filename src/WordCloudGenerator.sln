@@ -5,6 +5,8 @@ VisualStudioVersion = 15.0.27130.2024
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WordCloudGenerator", "WordCloudGenerator\WordCloudGenerator.csproj", "{D4F50533-B18A-46ED-AC7E-C4CF47787CE5}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WordCloudGenerator.Tests", "WordCloudGenerator.Tests\WordCloudGenerator.Tests.csproj", "{0511D11D-BC37-4BC8-9CFD-1870BC31CBA3}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{D4F50533-B18A-46ED-AC7E-C4CF47787CE5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D4F50533-B18A-46ED-AC7E-C4CF47787CE5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D4F50533-B18A-46ED-AC7E-C4CF47787CE5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0511D11D-BC37-4BC8-9CFD-1870BC31CBA3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0511D11D-BC37-4BC8-9CFD-1870BC31CBA3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0511D11D-BC37-4BC8-9CFD-1870BC31CBA3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0511D11D-BC37-4BC8-9CFD-1870BC31CBA3}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
