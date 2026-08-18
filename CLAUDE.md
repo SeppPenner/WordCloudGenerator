@@ -47,7 +47,7 @@ Inno Setup script, the build batch and the tracked installer. There is no `Updat
 dotnet build src/WordCloudGenerator.sln -c Release
 ```
 
-- Single target framework `net9.0-windows`, `UseWindowsForms`, `RuntimeIdentifiers win-x64`, no
+- Single target framework `net10.0-windows`, `UseWindowsForms`, `RuntimeIdentifiers win-x64`, no
   multi-targeting.
 - All build properties live directly in `WordCloudGenerator.csproj`. There is **no**
   `Directory.Build.props` in this repository.
