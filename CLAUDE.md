@@ -189,8 +189,9 @@ Do not silently "clean up" these, they are existing behaviour:
    tags are lightweight tags, create new ones the same way. The tag has to exist **before** the
    installer is built, otherwise GitVersion burns a prerelease version into the shipped
    executable.
-6. Run `Setup/build-setup-files.bat`, which cleans `bin` and `obj`, publishes into
-   `src/WordCloudGenerator/bin/publish` and deletes the `*.pdb` files.
+6. Run `Setup/build-setup-files.bat`, which cleans `bin` and `obj`, publishes self contained for
+   `win-x64` into `src/WordCloudGenerator/bin/publish` and deletes the `*.pdb` files. The published
+   folder is about 118 MB and the installer around 35 MB, because the runtime is part of it.
 7. Compile the installer with `ISCC.exe` on `Setup/WordCloudGenerator-Setup.iss`, which writes
    `Setup/WordCloudGenerator-Setup.exe`.
 8. `git add -f Setup/WordCloudGenerator-Setup.exe`, commit, then push the commits and the tag.
