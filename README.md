@@ -19,9 +19,16 @@ IFileBlackListLocation fileAndBlackList = new FileBlackListLocation
     Files = new List<string> {"C:\\Test\\Test.txt"}, // All text file types are allowed here
     SaveImageLocation = "C:\\Test\\Test.png" // Only .png, .bmp, .jpg and .jpeg are allowed here
 };
-IWordCloudGenerator wordCloudGenerator = new WordCloudGenerator();
-wordCloudGenerator.Generate(); // Basic operation without any specification
+var wordCloudGenerator = new WordCloudGenerator(new LanguageManager())
+{
+    FileBlackListLocation = fileAndBlackList
+};
+wordCloudGenerator.Generate(); // Basic operation without any further specification
 ```
+
+The generator needs a language manager, it reports the finished word cloud in a message box. Inside
+this project the class is used through the alias `TheWordCloudGenerator`, because the class name and
+the root namespace are the same. The same sample is compiled as `ExampleUsage.cs`.
 
 ## What can you specify for the WordCloudGenerator?
 ```csharp
@@ -37,17 +44,17 @@ FontStyle FontStyle // The FontStyle can be set. Default is FontStyle.Regular.
 
 Size Size // The Size can be set. Default is Size(1700, 1700).
 
-int MinFontSize // The MinFontSize can be set. Default is 8.
+int MinimumFontSize // The MinimumFontSize can be set. Default is 8.
 
 int MaxFontSize // The MaxFontSize can be set. Default is 15.
 
 StringCompareType CompareType // The CompareType can be set. Default is StringCompareType.IgnoreCase.
-							  // IgnoreCase here means that the words "Test" and "test" are handled as different words
-							  // CaseSensitive here means that the words "Test" and "test" are handled as the same words
+							  // IgnoreCase here means that the words "Test" and "test" are handled as the same word
+							  // CaseSensitive here means that the words "Test" and "test" are handled as different words
 
 LayoutType LayoutType // The LayoutType can be set. Default is LayoutType.Spiral.
 
-IFileBlackListLocation IFileBlackListLocation --> See basic usage
+IFileBlackListLocation FileBlackListLocation --> See basic usage
 ```
 
 ## Structure of the blacklists in the table
