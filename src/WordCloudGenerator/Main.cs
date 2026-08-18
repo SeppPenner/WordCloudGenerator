@@ -86,7 +86,7 @@ public partial class Main : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.StackTrace, ex.Message, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            this.ShowError(ex);
         }
     }
 
@@ -126,7 +126,7 @@ public partial class Main : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.StackTrace, ex.Message, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            this.ShowError(ex);
         }
     }
 
@@ -154,7 +154,7 @@ public partial class Main : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.StackTrace, ex.Message, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            this.ShowError(ex);
         }
     }
 
@@ -201,7 +201,7 @@ public partial class Main : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.StackTrace, ex.Message, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            this.ShowError(ex);
         }
     }
 
@@ -219,7 +219,7 @@ public partial class Main : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.StackTrace, ex.Message, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            this.ShowError(ex);
         }
     }
 
@@ -302,5 +302,16 @@ public partial class Main : Form
         this.buttonSaveImage.Text = this.languageManager.GetCurrentLanguage().GetWord("SaveFileUnder");
         this.labelBlacklists.Text = this.languageManager.GetCurrentLanguage().GetWord("Blacklist");
         this.buttonSelectBlacklist.Text = this.languageManager.GetCurrentLanguage().GetWord("DefineBlacklists");
+    }
+
+    /// <summary>
+    /// Shows the error message box for the given exception. The message is the text and the localized error
+    /// title is the caption, because the other way round puts the stack trace into the title bar.
+    /// </summary>
+    /// <param name="ex">The exception.</param>
+    private void ShowError(Exception ex)
+    {
+        var text = $"{ex.Message}{Environment.NewLine}{Environment.NewLine}{ex.StackTrace}";
+        MessageBox.Show(text, this.languageManager.GetWord("ErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
 }

@@ -161,22 +161,21 @@ public class WordCloudGenerator : IWordCloudGenerator
     private static IMinMax? CalculateMinMaxWordWeights(IEnumerable<global::WordCloudGenerator.Interfaces.WordCloud.IWord> words)
     {
         var words2 = words.ToList();
-        var first = words2[0];
 
-        if (first is null)
+        if (words2.Count == 0)
         {
             return null;
         }
 
         const int MaxValuesInControl = 400;
 
-        var lastVisible = words2.Count >= MaxValuesInControl
+        var lastVisible = words2.Count > MaxValuesInControl
                               ? words2[MaxValuesInControl]
                               : words2[^1];
         return new MinMax
         {
             Min = lastVisible.Occurrences,
-            Max = first.Occurrences
+            Max = words2[0].Occurrences
         };
     }
 
@@ -236,6 +235,13 @@ public class WordCloudGenerator : IWordCloudGenerator
     /// <param name="e">The event args.</param>
     private void GenerateCloudDone(object sender, RunWorkerCompletedEventArgs e)
     {
+        if (e.Error is not null)
+        {
+            var errorText = $"{e.Error.Message}{Environment.NewLine}{Environment.NewLine}{e.Error.StackTrace}";
+            MessageBox.Show(errorText, this.languageManager.GetWord("ErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return;
+        }
+
         MessageBox.Show(this.languageManager.GetWord("WordCloudGeneratedText"), this.languageManager.GetWord("WordCloudGeneratedCaption"), MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
@@ -309,9 +315,9 @@ public class WordCloudGenerator : IWordCloudGenerator
         var layout = new LayoutFactory().CreateLayout(this.Size, this.LayoutType);
         var toDraw = wordsToDraw as IList<global::WordCloudGenerator.Interfaces.WordCloud.IWord> ?? wordsToDraw.ToList();
         var minMax = CalculateMinMaxWordWeights(toDraw);
-        var bitmap = new Bitmap(this.Size.Width, this.Size.Height);
+        using var bitmap = new Bitmap(this.Size.Width, this.Size.Height);
         bitmap.SetResolution(Convert.ToInt32(this.Size.Width / 6), Convert.ToInt32(this.Size.Height / 6));
-        var graphics = Graphics.FromImage(bitmap);
+        using var graphics = Graphics.FromImage(bitmap);
         graphics.Clear(this.GetRandomBackgroundColor());
         var graphicEngine = new GdiGraphicEngine(
             graphics,

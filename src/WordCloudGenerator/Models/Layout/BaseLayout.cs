@@ -61,7 +61,7 @@ public abstract class BaseLayout : ILayout
 
         var enumerable = words as IWord[] ?? words.ToArray();
 
-        if (enumerable.First() == null)
+        if (enumerable.Length == 0)
         {
             return 0;
         }

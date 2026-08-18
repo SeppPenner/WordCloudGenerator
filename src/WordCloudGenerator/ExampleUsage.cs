@@ -1,4 +1,4 @@
-﻿// --------------------------------------------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------------------------
 // <copyright file="ExampleUsage.cs" company="Hämmer Electronics">
 //   Copyright (c) All rights reserved.
 // </copyright>
@@ -7,36 +7,30 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace WordCloudGenerator
+namespace WordCloudGenerator;
+
+/// <summary>
+/// The example usage class. It is the sample of the readme file, so keep both in sync.
+/// </summary>
+public class ExampleUsage
 {
-    using System.Collections.Generic;
-
-    using Interfaces.TransferObjects;
-    using Interfaces.WordCloud;
-
-    using Languages.Implementation;
-
-    using Models.TransferObjects;
-
     /// <summary>
-    /// The example usage class.
+    /// A test method.
     /// </summary>
-    public class ExampleUsage
+    public void Test()
     {
-        /// <summary>
-        /// A test method.
-        /// </summary>
-        public void Test()
+        IFileBlackListLocation fileAndBlackList = new FileBlackListLocation
         {
-            IFileBlackListLocation fileAndBlackList = new FileBlackListLocation
-            {
-                Blacklist = new List<string> { "Test", "Test2" }, // Specify which words should be excluded
-                Files = new List<string> { "C:\\Test\\Test.txt" }, // All text file types are allowed here
-                SaveImageLocation = "C:\\Test\\Test.png" // Only .png, .bmp, .jpg and .jpeg are allowed here
-            };
+            Blacklist = new List<string> { "Test", "Test2" }, // Specify which words should be excluded
+            Files = new List<string> { "C:\\Test\\Test.txt" }, // All text file types are allowed here
+            SaveImageLocation = "C:\\Test\\Test.png" // Only .png, .bmp, .jpg and .jpeg are allowed here
+        };
 
-            IWordCloudGenerator wordCloudGenerator = new Models.WordCloud.WordCloudGenerator(new LanguageManager());
-            wordCloudGenerator.Generate(); // Basic operation without any specification
-        }
+        var wordCloudGenerator = new TheWordCloudGenerator(new LanguageManager())
+        {
+            FileBlackListLocation = fileAndBlackList
+        };
+
+        wordCloudGenerator.Generate(); // Basic operation without any further specification
     }
 }

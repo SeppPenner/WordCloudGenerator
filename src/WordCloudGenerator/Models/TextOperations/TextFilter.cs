@@ -26,19 +26,8 @@ public class TextFilter : ITextFilter
     /// <seealso cref="ITextFilter"/>
     public IEnumerable<IWord> FilterIgnoreCase(IEnumerable<IWord> wordList, IEnumerable<string> filterList)
     {
-        var filterList2 = filterList.ToList().ConvertAll(d => d.ToUpper());
-
-        var wordList2 = AllToUpper(wordList).ToList();
-
-        for (var i = 0; i < wordList2.ToList().Count; i++)
-        {
-            if (filterList2.Contains(wordList2.ElementAt(i).Text))
-            {
-                wordList2.RemoveAt(i);
-            }
-        }
-
-        return wordList2;
+        var upperFilterList = filterList.ToList().ConvertAll(d => d.ToUpper());
+        return AllToUpper(wordList).Where(word => !upperFilterList.Contains(word.Text)).ToList();
     }
 
     /// <inheritdoc cref="ITextFilter"/>
@@ -51,18 +40,8 @@ public class TextFilter : ITextFilter
     /// <seealso cref="ITextFilter"/>
     public IEnumerable<IWord> Filter(IEnumerable<IWord> wordList, IEnumerable<string> filterList)
     {
-        var filterList2 = filterList.ToList();
-        var wordList2 = wordList.ToList();
-
-        for (var i = 0; i < wordList2.ToList().Count; i++)
-        {
-            if (filterList2.Contains(wordList2.ElementAt(i).Text))
-            {
-                wordList2.RemoveAt(i);
-            }
-        }
-
-        return wordList2;
+        var filterListToUse = filterList.ToList();
+        return wordList.Where(word => !filterListToUse.Contains(word.Text)).ToList();
     }
 
     /// <summary>

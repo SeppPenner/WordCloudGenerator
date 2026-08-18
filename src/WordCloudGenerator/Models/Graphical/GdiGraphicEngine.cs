@@ -111,7 +111,8 @@ public class GdiGraphicEngine : IGraphicEngine
         var font = this.GetFont(layoutItem.Word.Occurrences);
         var color = this.GetPseudoRandomColorFromPalette(layoutItem);
         var point = new Point((int)layoutItem.Rectangle.X, (int)layoutItem.Rectangle.Y);
-        this.graphics.DrawString(layoutItem.Word.Text, font, new SolidBrush(color), point);
+        using var brush = new SolidBrush(color);
+        this.graphics.DrawString(layoutItem.Word.Text, font, brush, point);
     }
 
     /// <inheritdoc cref="IGraphicEngine"/>
@@ -125,10 +126,12 @@ public class GdiGraphicEngine : IGraphicEngine
         var font = this.GetFont(layoutItem.Word.Occurrences);
         var color = this.GetPseudoRandomColorFromPalette(layoutItem);
         var point = new Point((int)layoutItem.Rectangle.X, (int)layoutItem.Rectangle.Y);
-        this.graphics.DrawString(layoutItem.Word.Text, font, new SolidBrush(Color.LightGray), point.X, point.Y);
+        using var shadowBrush = new SolidBrush(Color.LightGray);
+        this.graphics.DrawString(layoutItem.Word.Text, font, shadowBrush, point.X, point.Y);
         var offset = (int)(5 * font.Size / this.MaximumFontSize) + 1;
         point.Offset(-offset, -offset);
-        this.graphics.DrawString(layoutItem.Word.Text, font, new SolidBrush(color), point.X, point.Y);
+        using var brush = new SolidBrush(color);
+        this.graphics.DrawString(layoutItem.Word.Text, font, brush, point.X, point.Y);
     }
 
     /// <summary>
@@ -142,6 +145,7 @@ public class GdiGraphicEngine : IGraphicEngine
 
         if (Math.Abs(this.lastUsedFont.Size - fontSize) > 0.0000000000001)
         {
+            this.lastUsedFont.Dispose();
             this.lastUsedFont = new Font(this.FontFamily, fontSize, this.FontStyle);
         }
 

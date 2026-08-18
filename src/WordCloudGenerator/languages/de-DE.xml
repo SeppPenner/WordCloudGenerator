@@ -71,5 +71,9 @@
       <Key>WordCloudGeneratedText</Key>
       <Value>Word cloud wurde erfolgreich erstellt.</Value>
     </Word>
+    <Word>
+      <Key>ErrorTitle</Key>
+      <Value>Fehler</Value>
+    </Word>
   </Words>
 </Language>
