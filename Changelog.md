@@ -1,5 +1,6 @@
 # Change history
 
+* **Version 1.0.9.0 (2026-08-19)** : Moved the installer from the repository to the release assets of its tag, removed the quick launch icon from the setup script.
 * **Version 1.0.8.0 (2026-08-18)** : Updated Nuget packages, moved to Net 10.0, added a test project, publish the setup content self contained, fixed the error message boxes and five further defects.
 * **Version 1.0.7.0 (2025-01-09)** : Updated Nuget packages, added audit mode, moved to Net9.0.
 * **Version 1.0.6.0 (2024-01-05)** : Updated nuget packages, moved to Net 8.0.
