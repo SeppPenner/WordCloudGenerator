@@ -6,8 +6,10 @@ WordCloudGenerator is a Windows Forms application that reads text files, counts 
 and draws them into a word cloud image. The generator classes and the user interface live in the
 same project, there is no separate library and the repository is **not** published as a NuGet
 package: no `GeneratePackageOnBuild`, no push script. What ships is an Inno Setup installer,
-`Setup/WordCloudGenerator-Setup.exe`, which is tracked in git although `.gitignore` excludes
-`*.exe` (it was added with `git add -f`).
+`Setup/WordCloudGenerator-Setup.exe`, and that file is **not** tracked in git. `.gitignore` excludes
+`*.exe`, the compiled installer is uploaded as an asset of the GitHub release of its tag. Up to
+version 1.0.8 it was committed with `git add -f`, so the history keeps those blobs, the self
+contained one of 1.0.8 alone weighs 35 MB.
 
 One solution `src/WordCloudGenerator.sln` with two projects:
 
@@ -58,8 +60,8 @@ Layout inside `src/WordCloudGenerator.Tests`:
 Repository root: `README.md` (the only user documentation, with the usage sample and the three
 screenshots `ExampleImage.png`, `ExampleImageBlacklist.png`, `ExampleImageSoftware.png`),
 `Changelog.md`, `License.txt` (MIT), `.gitattributes`, `.gitignore` and the `Setup` folder with the
-Inno Setup script, the build batch and the tracked installer. There is no `Updating.md` and no
-`HowToUse.md`.
+Inno Setup script and the build batch. The installer that `ISCC.exe` writes next to them stays out
+of git. There is no `Updating.md` and no `HowToUse.md`.
 
 ## Build
 
@@ -193,8 +195,13 @@ Do not silently "clean up" these, they are existing behaviour:
    `win-x64` into `src/WordCloudGenerator/bin/publish` and deletes the `*.pdb` files. The published
    folder is about 118 MB and the installer around 35 MB, because the runtime is part of it.
 7. Compile the installer with `ISCC.exe` on `Setup/WordCloudGenerator-Setup.iss`, which writes
-   `Setup/WordCloudGenerator-Setup.exe`.
-8. `git add -f Setup/WordCloudGenerator-Setup.exe`, commit, then push the commits and the tag.
+   `Setup/WordCloudGenerator-Setup.exe`. The compile is warning free, keep it that way.
+8. Push the commits and the tag.
+9. Attach the installer to the GitHub release of that tag, it does not belong into a commit:
+   `gh release create 1.0.9 Setup/WordCloudGenerator-Setup.exe --title 1.0.9 --notes "..."`. If the
+   GitHub CLI is not installed on the machine, the REST API endpoints `releases` and
+   `releases/{id}/assets` do the same with a token from the Windows Credential Manager, and the
+   release page in the browser does it by hand.
 
 The version in the `Changelog.md` has four parts (`1.0.8.0`), the tag has three (`1.0.8`).
 GitVersion turns the tag into the assembly version, so an untagged commit produces something like

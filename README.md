@@ -11,6 +11,10 @@ WordCloudGenerator implementation in C#.
 [![Patreon](https://img.shields.io/badge/Patreon-F96854?logo=patreon&logoColor=white)](https://patreon.com/SeppPennerOpenSourceDevelopment)
 [![PayPal](https://img.shields.io/badge/PayPal-00457C?logo=paypal&logoColor=white)](https://paypal.me/th070795)
 
+## Download
+The installer is attached to the [releases](https://github.com/SeppPenner/WordCloudGenerator/releases)
+as an asset. Up to version 1.0.8 it was part of the repository, in the `Setup` folder.
+
 ## Basic usage
 ```csharp
 IFileBlackListLocation fileAndBlackList = new FileBlackListLocation
