@@ -73,7 +73,7 @@ dotnet build src/WordCloudGenerator.sln -c Release
 dotnet test src/WordCloudGenerator.sln
 ```
 
-- Single target framework `net10.0-windows`, `UseWindowsForms`, `RuntimeIdentifiers win-x64`, no
+- Single target framework `net11.0-windows`, `UseWindowsForms`, `RuntimeIdentifiers win-x64`, no
   multi-targeting.
 - All build properties live directly in `WordCloudGenerator.csproj`. There is **no**
   `Directory.Build.props` in this repository.
@@ -95,7 +95,7 @@ dotnet test src/WordCloudGenerator.sln
   tests, they need no network and no fixture outside the repository. Every test that writes a file
   writes it into its own directory below `Path.GetTempPath()` and deletes it afterwards, so a test
   run leaves the working tree untouched. Never claim a test run happened without running it.
-- The test project targets `net10.0-windows` with `UseWindowsForms` as well, because it draws with
+- The test project targets `net11.0-windows` with `UseWindowsForms` as well, because it draws with
   `System.Drawing` and references the application project.
 - Beyond the tests, a behaviour change of the user interface is verified by running the application:
   start it, generate a cloud from a text file and look at the written image.
